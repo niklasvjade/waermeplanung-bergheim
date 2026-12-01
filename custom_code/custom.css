@@ -1,0 +1,147 @@
+/* qgis2web custom CSS. Loaded after the generated map styles. */
+
+/* Layerswitcher (Legende): nicht abschneiden, alle Layer und Gruppen erreichbar halten.
+   Der Container war auf overflow-y:hidden gesetzt, dadurch wurden die Gruppen unterhalb
+   der obersten Einträge abgeschnitten. */
+.layer-switcher.shown {
+    overflow: visible !important;
+    max-height: none !important;
+}
+
+/* Die Liste bekommt so viel Höhe wie der Bildschirm hergibt und scrollt bei Bedarf selbst. */
+.layer-switcher .panel {
+    height: auto !important;
+    max-height: calc(100vh - 120px) !important;
+    overflow-y: auto !important;
+}
+
+/* Legenden-Pfeile der Layer: direkt links neben der Layer-Checkbox, vertikal mittig
+   zur Zeile des Labels (line-height 22px, margin-top 1px). Der Pfeil wird direkt im <li>
+   erzeugt (nicht im <label>), daher dieser Selektor. */
+.layer-switcher .panel li.layer > .layer-legend-toggle {
+    position: absolute;
+    top: -1px;
+    left: -0.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    float: none;
+    width: 1em;
+    min-width: 1em;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    background-image: none;
+    color: #333;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 5;
+}
+.layer-switcher .panel li.layer > .layer-legend-toggle:hover,
+.layer-switcher .panel li.layer > .layer-legend-toggle:focus {
+    background: rgba(0,0,0,0.08);
+    outline: none;
+}
+
+/* Layer-Checkboxen wieder auf Höhe der Textzeile: da der Pfeil jetzt absolut
+   positioniert ist, bestimmt er die Checkbox nicht mehr mit. 22px-Zeile, Checkbox 15px -> top 4px. */
+.layer-switcher .panel li.layer > input {
+    top: 4px;
+}
+
+/* Transparenzregler: einklappbar, halbe Länge, kleiner Text.
+   Das Layerswitcher-CSS setzt Buttons und Inputs in <li> absolut bzw. als Symbole,
+   daher die !important-Überschreibungen. */
+.layer-switcher .panel .layer-opacity {
+    padding-left: 2.8em;
+    padding-right: 1.2em;
+    margin-top: 1px;
+}
+.layer-switcher .panel .layer-opacity-toggle {
+    display: inline-block !important;
+    float: none !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0;
+    background: none !important;
+    background-image: none !important;
+    box-shadow: none;
+    color: #666 !important;
+    font-size: 11px !important;
+    line-height: 16px !important;
+    cursor: pointer;
+    text-align: left;
+}
+.layer-switcher .panel .layer-opacity-toggle:hover,
+.layer-switcher .panel .layer-opacity-toggle:focus {
+    color: #222 !important;
+    outline: none;
+    background: none !important;
+}
+.layer-switcher .panel .layer-opacity-slider {
+    display: none;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 50% !important;
+    height: 10px !important;
+    margin: 2px 0 4px 0 !important;
+    cursor: pointer;
+}
+.layer-switcher .panel .layer-opacity.is-open .layer-opacity-slider {
+    display: block;
+}
+
+/* Überschrift "Legende" im Layer-Panel */
+.layer-switcher .panel .legend-heading {
+    font-size: 18px;
+    font-weight: bold;
+    color: #222;
+    padding: 2px 8px 6px 4px;
+    line-height: 1.2;
+}
+
+/* ---- Header-Zeile: Überschrift "Legende" und »-Button auf gleicher Höhe ---- */
+/* Überschrift etwas tiefer; rechts Platz für den Button */
+.layer-switcher .panel .legend-heading {
+    padding: 14px 46px 8px 6px !important;
+    line-height: 22px !important;
+}
+/* Button aus dem Textfluss nehmen und oben rechts auf die Höhe der Überschrift setzen.
+   Mitte Überschrift = 14px + 11px = 25px; Button 38px hoch -> top 6px */
+.layer-switcher.shown > button {
+    position: absolute !important;
+    top: 6px !important;
+    right: 6px !important;
+    left: auto !important;
+    float: none !important;
+    z-index: 2;
+    background-color: rgba(255,255,255,0.85) !important;
+}
+/* Container ohne eigenen Hintergrund, Hintergrund kommt vom Panel und Button */
+.layer-switcher.shown,
+.layer-switcher.shown:hover {
+    background-color: transparent !important;
+}
+/* Panel halbtransparent, leicht abgerundet */
+.layer-switcher .panel {
+    background-color: rgba(255,255,255,0.85) !important;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* Abstand Überschrift -> erster Layer verkleinern; Überschrift etwas nach rechts */
+.layer-switcher .panel > ul {
+    margin-top: 0.4em !important;
+}
+.layer-switcher .panel .legend-heading {
+    padding: 14px 46px 2px 14px !important;
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="./resources/ol.css">
+        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+        <link rel="stylesheet" href="./resources/qgis2web.css">
+        <style>
+        html, body {
+            background-color: #ffffff;
+        }
+        .ol-control > * {
+            background-color: #f8f8f8!important;
+            color: #444444!important;
+            border-radius: 0px;
+        }
+        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
+            color: #444444!important;
+        }
+        .search-layer-input-search {
+            background-color: #f8f8f8!important;
+        }
+        .ol-control > *:focus, .ol-control >*:hover {
+            background-color: rgba(248, 248, 248, 0.7)!important;
+        } 
+        .ol-control {
+            background-color: rgba(255,255,255,.4) !important;
+            padding: 2px !important;
+        } 
+        </style>
+
+        <link rel="stylesheet" href="./custom_code/custom.css">
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        </style>
+        <title></title>
+    </head>
+    <body>
+        <div id="map">
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+        <script src="resources/qgis2web_expressions.js"></script>
+        <script src="./resources/functions.js"></script>
+        <script src="./resources/ol.js"></script>
+        <script src="./resources/ol-layerswitcher.js"></script>
+        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+        <script src="resources/olms.js"></script>
+        <script src="layers/AnzahlObjekteentlangWrmelinie_1.js"></script><script src="layers/GesamtwrmebedarfinklgewerblProzesswrme_2.js"></script><script src="layers/Wrmeliniendichte_3.js"></script><script src="layers/Gebudenutzung_4.js"></script><script src="layers/GebudenachBeheizung_5.js"></script><script src="layers/GebudeStadtteil_6.js"></script><script src="layers/Nutzflche_7.js"></script><script src="layers/WohngebudeNichtwohngebude_8.js"></script><script src="layers/Gebudesektor_9.js"></script><script src="layers/SpezifischerWrmebedarfObjektebeneRWWW_10.js"></script><script src="layers/Hhem_11.js"></script><script src="layers/AnzahlStockwerke_12.js"></script><script src="layers/WrmebedarfObjektebeneRWWW_13.js"></script><script src="layers/GebudeanzahlnachStadtteil_14.js"></script><script src="layers/geschtzteEinwohnerzahljeGebude_15.js"></script><script src="layers/WrmebedarfStadtteil_16.js"></script><script src="layers/NutzbareFlche_17.js"></script><script src="layers/SolarthermiepotenzialFlur_18.js"></script><script src="layers/unbekannt_19.js"></script><script src="layers/Kohle_20.js"></script><script src="layers/Holz_21.js"></script><script src="layers/ErneuerbareEnergien_22.js"></script><script src="layers/Fernwrme_23.js"></script><script src="layers/Strom_24.js"></script><script src="layers/l_25.js"></script><script src="layers/Gas_26.js"></script><script src="layers/Hauptenergietrger_27.js"></script><script src="layers/AnzahlGebudeEnergietrgerauswertung_28.js"></script><script src="layers/AnzahlGebude_29.js"></script><script src="layers/AnzahlbeheizterGebude_30.js"></script><script src="layers/MitteltiefengeothermieEnergiemengeinkWh2045_31.js"></script><script src="layers/MitteltiefengeothermieEnergiemengeinkWh_32.js"></script><script src="layers/OberflchennaheGeothermieEnergiemengeinkWh2045_33.js"></script><script src="layers/OberflchennaheGeothermieEnergiemengeinkWh_34.js"></script><script src="layers/MitteltiefengeothermieEnergiemengeinGWh_35.js"></script><script src="layers/MitteltiefengeothermieLeistunginMW_36.js"></script><script src="layers/Gesamtmodernisierungspotenzial_37.js"></script><script src="layers/RealisierungschanceModernisierung_38.js"></script><script src="layers/Modernisierungsbedarf_39.js"></script><script src="layers/PVPotenzialnutzbareDachflchem_40.js"></script><script src="layers/PVPotenzialjhrlicherStromertrag_41.js"></script><script src="layers/PVPotenzialinstallierbareLeistungkW_42.js"></script><script src="layers/Wrmebedarf2045_43.js"></script><script src="layers/Wrmebedarf2035_44.js"></script><script src="layers/Wrmebedarf2025_45.js"></script><script src="layers/Stadtteil_46.js"></script><script src="layers/VerwaltungsgrenzeStadtBergheim_47.js"></script>
+        <script src="styles/AnzahlObjekteentlangWrmelinie_1_style.js"></script><script src="styles/GesamtwrmebedarfinklgewerblProzesswrme_2_style.js"></script><script src="styles/Wrmeliniendichte_3_style.js"></script><script src="styles/Gebudenutzung_4_style.js"></script><script src="styles/GebudenachBeheizung_5_style.js"></script><script src="styles/GebudeStadtteil_6_style.js"></script><script src="styles/Nutzflche_7_style.js"></script><script src="styles/WohngebudeNichtwohngebude_8_style.js"></script><script src="styles/Gebudesektor_9_style.js"></script><script src="styles/SpezifischerWrmebedarfObjektebeneRWWW_10_style.js"></script><script src="styles/Hhem_11_style.js"></script><script src="styles/AnzahlStockwerke_12_style.js"></script><script src="styles/WrmebedarfObjektebeneRWWW_13_style.js"></script><script src="styles/GebudeanzahlnachStadtteil_14_style.js"></script><script src="styles/geschtzteEinwohnerzahljeGebude_15_style.js"></script><script src="styles/WrmebedarfStadtteil_16_style.js"></script><script src="styles/NutzbareFlche_17_style.js"></script><script src="styles/SolarthermiepotenzialFlur_18_style.js"></script><script src="styles/unbekannt_19_style.js"></script><script src="styles/Kohle_20_style.js"></script><script src="styles/Holz_21_style.js"></script><script src="styles/ErneuerbareEnergien_22_style.js"></script><script src="styles/Fernwrme_23_style.js"></script><script src="styles/Strom_24_style.js"></script><script src="styles/l_25_style.js"></script><script src="styles/Gas_26_style.js"></script><script src="styles/Hauptenergietrger_27_style.js"></script><script src="styles/AnzahlGebudeEnergietrgerauswertung_28_style.js"></script><script src="styles/AnzahlGebude_29_style.js"></script><script src="styles/AnzahlbeheizterGebude_30_style.js"></script><script src="styles/MitteltiefengeothermieEnergiemengeinkWh2045_31_style.js"></script><script src="styles/MitteltiefengeothermieEnergiemengeinkWh_32_style.js"></script><script src="styles/OberflchennaheGeothermieEnergiemengeinkWh2045_33_style.js"></script><script src="styles/OberflchennaheGeothermieEnergiemengeinkWh_34_style.js"></script><script src="styles/MitteltiefengeothermieEnergiemengeinGWh_35_style.js"></script><script src="styles/MitteltiefengeothermieLeistunginMW_36_style.js"></script><script src="styles/Gesamtmodernisierungspotenzial_37_style.js"></script><script src="styles/RealisierungschanceModernisierung_38_style.js"></script><script src="styles/Modernisierungsbedarf_39_style.js"></script><script src="styles/PVPotenzialnutzbareDachflchem_40_style.js"></script><script src="styles/PVPotenzialjhrlicherStromertrag_41_style.js"></script><script src="styles/PVPotenzialinstallierbareLeistungkW_42_style.js"></script><script src="styles/Wrmebedarf2045_43_style.js"></script><script src="styles/Wrmebedarf2035_44_style.js"></script><script src="styles/Wrmebedarf2025_45_style.js"></script><script src="styles/Stadtteil_46_style.js"></script><script src="styles/VerwaltungsgrenzeStadtBergheim_47_style.js"></script>
+        <script src="./layers/layers.js" type="text/javascript"></script> 
+        <script src="./resources/Autolinker.min.js"></script>
+        <script src="./resources/qgis2web.js"></script>        
+        <script src="./custom_code/custom.js"></script>
+    </body>
+</html>
