@@ -85,3 +85,85 @@
         addOpacitySliders();
     }
 })();
+
+
+// ---- Daten erst laden, wenn der Layer eingeschaltet wird ----
+// index.html enthält für diese Layer nur einen leeren Platzhalter (json_NAME).
+// Beim Einschalten wird die echte Datei layers/NAME.js nachgeladen und die Features gesetzt.
+var LAZY_LAYERS = [
+    "AnzahlGebudeEnergietrgerauswertung_28",
+    "AnzahlGebude_29",
+    "AnzahlObjekteentlangWrmelinie_1",
+    "AnzahlStockwerke_12",
+    "AnzahlbeheizterGebude_30",
+    "ErneuerbareEnergien_22",
+    "Fernwrme_23",
+    "Gas_26",
+    "GebudeStadtteil_6",
+    "GebudeanzahlnachStadtteil_14",
+    "GebudenachBeheizung_5",
+    "Gebudenutzung_4",
+    "Gebudesektor_9",
+    "Gesamtmodernisierungspotenzial_37",
+    "GesamtwrmebedarfinklgewerblProzesswrme_2",
+    "Hauptenergietrger_27",
+    "Hhem_11",
+    "Holz_21",
+    "Kohle_20",
+    "MitteltiefengeothermieEnergiemengeinGWh_35",
+    "MitteltiefengeothermieEnergiemengeinkWh2045_31",
+    "MitteltiefengeothermieEnergiemengeinkWh_32",
+    "MitteltiefengeothermieLeistunginMW_36",
+    "Modernisierungsbedarf_39",
+    "NutzbareFlche_17",
+    "Nutzflche_7",
+    "OberflchennaheGeothermieEnergiemengeinkWh2045_33",
+    "OberflchennaheGeothermieEnergiemengeinkWh_34",
+    "PVPotenzialinstallierbareLeistungkW_42",
+    "PVPotenzialjhrlicherStromertrag_41",
+    "PVPotenzialnutzbareDachflchem_40",
+    "RealisierungschanceModernisierung_38",
+    "SolarthermiepotenzialFlur_18",
+    "SpezifischerWrmebedarfObjektebeneRWWW_10",
+    "Strom_24",
+    "WohngebudeNichtwohngebude_8",
+    "Wrmebedarf2025_45",
+    "Wrmebedarf2035_44",
+    "Wrmebedarf2045_43",
+    "WrmebedarfObjektebeneRWWW_13",
+    "WrmebedarfStadtteil_16",
+    "Wrmeliniendichte_3",
+    "geschtzteEinwohnerzahljeGebude_15",
+    "l_25",
+    "unbekannt_19"
+];
+(function () {
+    function loadLayerData(name) {
+        var lyr = window['lyr_' + name];
+        if (!lyr || lyr._dataState) return;
+        lyr._dataState = 'loading';
+        var s = document.createElement('script');
+        s.src = 'layers/' + name + '.js';
+        s.onload = function () {
+            var data = window['json_' + name];
+            var feats = new ol.format.GeoJSON().readFeatures(data, {
+                dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'
+            });
+            lyr.getSource().addFeatures(feats);
+            lyr._dataState = 'loaded';
+        };
+        s.onerror = function () {
+            lyr._dataState = undefined;
+            console.error('Layerdaten konnten nicht geladen werden: ' + name);
+        };
+        document.body.appendChild(s);
+    }
+    LAZY_LAYERS.forEach(function (name) {
+        var lyr = window['lyr_' + name];
+        if (!lyr) return;
+        lyr.on('change:visible', function () {
+            if (lyr.getVisible()) loadLayerData(name);
+        });
+        if (lyr.getVisible()) loadLayerData(name);
+    });
+})();
